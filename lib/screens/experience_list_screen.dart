@@ -94,7 +94,7 @@ class _ExperienceListScreenState extends State<ExperienceListScreen> {
                       children: [
                         const SizedBox(height: 4),
                         Text(
-                          '${experience.category} • ${experience.startedAt} – ${experience.endedAt ?? "Present"}',
+                          '${experience.categoryLabel} • ${experience.startedDate} – ${experience.endedDate}',
                         ),
                         const SizedBox(height: 4),
                         Text(

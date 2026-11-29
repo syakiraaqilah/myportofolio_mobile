@@ -17,19 +17,11 @@ class ExperienceFormPage extends StatefulWidget {
 class _ExperienceFormPageState extends State<ExperienceFormPage> {
   final _formKey = GlobalKey<FormState>();
 
-  static const List<String> _categories = [
-    'Full-Time',
-    'Part-Time',
-    'Internship',
-    'Freelance',
-    'Volunteer',
-    'Research',
-    'Other',
-  ];
+  static const Map<String, String> _categories = Experience.categoryLabels;
 
   String _title = '';
   String _description = '';
-  String _category = 'Full-Time';
+  String _category = 'full-time';
   String _thumbnail = '';
   DateTime? _startedAt;
   DateTime? _endedAt;
@@ -66,6 +58,8 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
 
   String _formatDate(DateTime d) =>
       '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+  String _toApiDateTime(DateTime d) => '${_formatDate(d)}T00:00:00Z';
 
   Future<void> _pickDate({required bool isStart}) async {
     final now = DateTime.now();
@@ -114,8 +108,10 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
       title: _title.trim(),
       description: _description.trim(),
       category: _category,
-      startedAt: _formatDate(_startedAt!), // aman, sudah divalidasi
-      endedAt: (_isOngoing || _endedAt == null) ? null : _formatDate(_endedAt!),
+      startedAt: _toApiDateTime(_startedAt!),
+      endedAt: (_isOngoing || _endedAt == null)
+          ? null
+          : _toApiDateTime(_endedAt!),
       thumbnail: _thumbnail.trim(),
     );
 
@@ -136,9 +132,9 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
               children: [
                 Text('Judul: ${newExperience.title}'),
                 Text('Deskripsi: ${newExperience.description}'),
-                Text('Kategori: ${newExperience.category}'),
-                Text('Mulai: ${newExperience.startedAt}'),
-                Text('Selesai: ${newExperience.endedAt ?? "Present"}'),
+                Text('Kategori: ${newExperience.categoryLabel}'),
+                Text('Mulai: ${newExperience.startedDate}'),
+                Text('Selesai: ${newExperience.endedDate}'),
                 if (newExperience.thumbnail.isNotEmpty)
                   Text('URL Thumbnail: ${newExperience.thumbnail}'),
               ],
@@ -227,8 +223,8 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
                 child: DropdownButtonFormField<String>(
                   decoration: _decoration('Category'),
                   initialValue: _category,
-                  items: _categories
-                      .map((c) => DropdownMenuItem(value: c, child: Text(c)))
+                  items: _categories.entries
+                      .map((c) => DropdownMenuItem(value: c.key, child: Text(c.value)))
                       .toList(),
                   onChanged: (String? newValue) {
                     setState(() => _category = newValue!);
