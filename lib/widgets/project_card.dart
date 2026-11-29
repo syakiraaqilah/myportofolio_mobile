@@ -28,6 +28,8 @@ class ItemCard extends StatelessWidget {
             MaterialPageRoute(builder: (context) => const ProjectFormPage()));
           }
           else if (item.name == "Add Experience") {
+            final ok = await ensureLoggedIn(context);
+            if (!ok || !context.mounted) return;
             Navigator.push(context,
             MaterialPageRoute(builder: (context) => const ExperienceFormPage()));
           }
