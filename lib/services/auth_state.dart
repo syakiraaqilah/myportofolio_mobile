@@ -24,8 +24,8 @@ class AuthState extends ChangeNotifier {
     try {
       await _apiClient.logout(token: current);
     } on ApiException {
-      // Server menolak atau token sudah tidak valid (misal 401).
-      // Diabaikan: yang penting sesi lokal tetap dibersihkan.
+      // The server rejected the request or the token is no longer valid (e.g. 401).
+      // Ignore the error; the local session should still be cleared.
     } finally {
       _token = null;
       notifyListeners();

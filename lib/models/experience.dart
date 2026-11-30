@@ -1,7 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
 part 'experience.g.dart';
 
-/// Pengalaman portfolio yang disinkronkan dengan Django REST Framework API.
+/// Portfolio experience synchronized with the Django REST Framework API.
 @JsonSerializable(fieldRename: FieldRename.snake)
 class Experience {
   const Experience({
@@ -29,7 +29,7 @@ class Experience {
     'research': 'Research',
   };
 
-  /// Label yang enak dibaca, mis. 'full-time' -> 'Full-Time'
+  /// Human-readable label, e.g. 'full-time' -> 'Full-Time'.
   String get categoryLabel => categoryLabels[category] ?? category;
 
   /// '2024-01-01T00:00:00Z' -> '2024-01-01'

@@ -38,10 +38,10 @@ class ProjectDetailScreen extends StatelessWidget {
               ),
               const SizedBox(height: 16),
             ],
-            Text('URL Gambar', style: Theme.of(context).textTheme.titleSmall),
+            Text('Image URL', style: Theme.of(context).textTheme.titleSmall),
             SelectableText(
               project.projectImageUrl.isEmpty
-                  ? 'Tidak tersedia'
+                  ? 'Not available'
                   : project.projectImageUrl,
             ),
             const SizedBox(height: 16),
@@ -63,12 +63,12 @@ class ProjectDetailScreen extends StatelessWidget {
             SelectableText(project.projectUrl),
             const SizedBox(height: 16),
             Text('ID', style: Theme.of(context).textTheme.titleSmall),
-            SelectableText(project.id ?? 'Tidak tersedia'),
+            SelectableText(project.id ?? 'Not available'),
             const SizedBox(height: 16),
-            Text('Jumlah bintang: ${project.starCount}'),
-            Text('Saya memberi bintang: ${project.isStarred ? "Ya" : "Tidak"}'),
+            Text('Star count: ${project.starCount}'),
+            Text('Starred by me: ${project.isStarred ? "Yes" : "No"}'),
             Text(
-              'Diberi bintang oleh: ${project.starredByNames.isEmpty ? "Belum ada" : project.starredByNames}',
+              'Starred by: ${project.starredByNames.isEmpty ? "No one yet" : project.starredByNames}',
             ),
           ],
         ),

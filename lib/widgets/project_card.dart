@@ -20,7 +20,7 @@ class ItemCard extends StatelessWidget {
       color: item.bgColor,
       borderRadius: BorderRadius.circular(22),
       child: InkWell(
-        borderRadius: BorderRadius.circular(22), // supaya ripple ikut membulat
+        borderRadius: BorderRadius.circular(22), // Keep the ripple rounded.
         onTap: () async {
           final messenger = ScaffoldMessenger.of(context);
 

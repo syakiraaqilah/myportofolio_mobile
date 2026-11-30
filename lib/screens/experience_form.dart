@@ -33,7 +33,7 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
 
   String? _validateRequired(String? value, String label) {
     if (value == null || value.trim().isEmpty) {
-      return '$label tidak boleh kosong!';
+      return '$label must not be empty.';
     }
     return null;
   }
@@ -41,14 +41,14 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
   String? _validateUrl(String? value, {bool required = true}) {
     final text = value?.trim() ?? '';
     if (text.isEmpty) {
-      return required ? 'URL tidak boleh kosong!' : null;
+      return required ? 'URL must not be empty.' : null;
     }
     final uri = Uri.tryParse(text);
     final valid =
         uri != null &&
         (uri.scheme == 'http' || uri.scheme == 'https') &&
         uri.host.isNotEmpty;
-    return valid ? null : 'Masukkan URL yang valid (http:// atau https://)';
+    return valid ? null : 'Enter a valid URL (http:// or https://).';
   }
 
   InputDecoration _decoration(
@@ -74,7 +74,7 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
     final firstDate = isStart ? DateTime(1990) : (_startedAt ?? DateTime(1990));
     final lastDate = DateTime(now.year + 5);
 
-    // initialDate harus berada di antara firstDate dan lastDate
+    // Keep initialDate between firstDate and lastDate.
     DateTime initial = (isStart ? _startedAt : _endedAt) ?? now;
     if (initial.isBefore(firstDate)) initial = firstDate;
     if (initial.isAfter(lastDate)) initial = lastDate;
@@ -90,7 +90,7 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
     setState(() {
       if (isStart) {
         _startedAt = picked;
-        // kalau end date jadi lebih awal dari start date baru, kosongkan
+        // Clear the end date if it is earlier than the updated start date.
         if (_endedAt != null && _endedAt!.isBefore(picked)) {
           _endedAt = null;
         }
@@ -133,19 +133,19 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
       await showDialog<void>(
         context: context,
         builder: (dialogContext) => AlertDialog(
-          title: const Text('Pengalaman berhasil ditambahkan!'),
+          title: const Text('Experience added successfully!'),
           content: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text('Judul: ${newExperience.title}'),
-                Text('Deskripsi: ${newExperience.description}'),
-                Text('Kategori: ${newExperience.categoryLabel}'),
-                Text('Mulai: ${newExperience.startedDate}'),
-                Text('Selesai: ${newExperience.endedDate}'),
+                Text('Title: ${newExperience.title}'),
+                Text('Description: ${newExperience.description}'),
+                Text('Category: ${newExperience.categoryLabel}'),
+                Text('Started At: ${newExperience.startedDate}'),
+                Text('Ended At: ${newExperience.endedDate}'),
                 if (newExperience.thumbnail.isNotEmpty)
-                  Text('URL Thumbnail: ${newExperience.thumbnail}'),
+                  Text('Thumbnail URL: ${newExperience.thumbnail}'),
               ],
             ),
           ),
@@ -165,20 +165,20 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
         await auth.logout();
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Sesi habis. Silakan login kembali.')),
+          const SnackBar(content: Text('Session expired. Please log in again.')),
         );
         await ensureLoggedIn(context);
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Gagal menyimpan pengalaman (${e.statusCode})'),
+            content: Text('Failed to save experience (${e.statusCode}).'),
           ),
         );
       }
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Tidak bisa terhubung ke server.')),
+        const SnackBar(content: Text('Unable to connect to the server.')),
       );
     } finally {
       if (mounted) setState(() => _isSubmitting = false);
@@ -247,8 +247,7 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
               ),
 
               // === Started At ===
-              // key berubah saat tanggal berubah -> field dibuat ulang
-              // dengan initialValue yang baru (pengganti controller)
+              // Recreate the field with the updated initialValue when its date changes.
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: TextFormField(
@@ -260,11 +259,11 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
                   onTap: () => _pickDate(isStart: true),
                   decoration: _decoration(
                     'Started At',
-                    hint: 'Pilih tanggal mulai',
+                    hint: 'Select a start date',
                     suffixIcon: const Icon(Icons.calendar_today_outlined),
                   ),
                   validator: (value) =>
-                      _validateRequired(value, 'Tanggal mulai'),
+                      _validateRequired(value, 'Start date'),
                 ),
               ),
 
@@ -277,7 +276,7 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
                   readOnly: true,
                   enabled: !_isOngoing,
                   onTap: () {
-                    // End date hanya bisa dipilih kalau start sudah ada
+                    // The end date can only be selected after a start date.
                     if (_startedAt == null) {
                       ScaffoldMessenger.of(context)
                         ..hideCurrentSnackBar()
@@ -292,13 +291,13 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
                   },
                   decoration: _decoration(
                     'Ended At',
-                    hint: 'Pilih tanggal selesai',
+                    hint: 'Select an end date',
                     suffixIcon: const Icon(Icons.calendar_today_outlined),
                   ),
                   validator: (value) {
                     if (_isOngoing) return null;
                     if (value == null || value.isEmpty) {
-                      return "Tanggal selesai tidak boleh kosong (atau centang 'Currently ongoing')";
+                      return "End date must not be empty (or select 'Currently ongoing').";
                     }
                     return null;
                   },
@@ -325,14 +324,14 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
                   keyboardType: TextInputType.url,
                   decoration: _decoration(
                     'Thumbnail URL (Optional)',
-                    hint: 'https://contoh.com/gambar.png',
+                    hint: 'https://example.com/image.png',
                   ),
                   onChanged: (value) => _thumbnail = value,
                   validator: (value) => _validateUrl(value, required: false),
                 ),
               ),
 
-              // === Tombol Simpan ===
+              // === Save button ===
               Align(
                 alignment: Alignment.bottomCenter,
                 child: Padding(

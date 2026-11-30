@@ -29,7 +29,7 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
 
   String? _validateRequired(String? value, String label) {
     if (value == null || value.trim().isEmpty) {
-      return '$label tidak boleh kosong!';
+      return '$label must not be empty.';
     }
     return null;
   }
@@ -37,14 +37,14 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
   String? _validateUrl(String? value, {bool required = true}) {
     final text = value?.trim() ?? '';
     if (text.isEmpty) {
-      return required ? 'URL tidak boleh kosong!' : null;
+      return required ? 'URL must not be empty.' : null;
     }
     final uri = Uri.tryParse(text);
     final valid =
         uri != null &&
         (uri.scheme == 'http' || uri.scheme == 'https') &&
         uri.host.isNotEmpty;
-    return valid ? null : 'Masukkan URL yang valid (http:// atau https://)';
+    return valid ? null : 'Enter a valid URL (http:// or https://).';
   }
 
   InputDecoration _decoration(String label, {String? hint}) {
@@ -82,18 +82,18 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
       await showDialog<void>(
         context: context,
         builder: (dialogContext) => AlertDialog(
-          title: const Text('Proyek berhasil ditambahkan!'),
+          title: const Text('Project added successfully!'),
           content: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text('Judul: ${newProject.title}'),
-                Text('Deskripsi: ${newProject.description}'),
+                Text('Title: ${newProject.title}'),
+                Text('Description: ${newProject.description}'),
                 Text('Tech Stack: ${newProject.techStack}'),
-                Text('URL Proyek: ${newProject.projectUrl}'),
+                Text('Project URL: ${newProject.projectUrl}'),
                 if (newProject.projectImageUrl.isNotEmpty)
-                  Text('URL Gambar: ${newProject.projectImageUrl}'),
+                  Text('Image URL: ${newProject.projectImageUrl}'),
               ],
             ),
           ),
@@ -113,18 +113,18 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
         await auth.logout();
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Sesi habis. Silakan login kembali.')),
+          const SnackBar(content: Text('Session expired. Please log in again.')),
         );
         await ensureLoggedIn(context);
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Gagal menyimpan proyek (${e.statusCode})')),
+          SnackBar(content: Text('Failed to save project (${e.statusCode}).')),
         );
       }
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Tidak bisa terhubung ke server.')),
+        const SnackBar(content: Text('Unable to connect to the server.')),
       );
     } finally {
       if (mounted) setState(() => _isSubmitting = false);
@@ -178,7 +178,7 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
                 child: TextFormField(
                   decoration: _decoration(
                     'Tech Stack',
-                    hint: 'Contoh: Flutter, Django, Figma',
+                    hint: 'e.g. Flutter, Django, Figma',
                   ),
                   onChanged: (value) => _techStack = value,
                   validator: (value) => _validateRequired(value, 'Tech Stack'),
@@ -192,7 +192,7 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
                   keyboardType: TextInputType.url,
                   decoration: _decoration(
                     'Project URL',
-                    hint: 'https://github.com/username/proyek',
+                    hint: 'https://github.com/username/project',
                   ),
                   onChanged: (value) => _projectUrl = value,
                   validator: (value) => _validateUrl(value),
@@ -206,14 +206,14 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
                   keyboardType: TextInputType.url,
                   decoration: _decoration(
                     'Project Image URL (Optional)',
-                    hint: 'https://contoh.com/gambar.png',
+                    hint: 'https://example.com/image.png',
                   ),
                   onChanged: (value) => _projectImageUrl = value,
                   validator: (value) => _validateUrl(value, required: false),
                 ),
               ),
 
-              // === Tombol Simpan ===
+              // === Save button ===
               Align(
                 alignment: Alignment.bottomCenter,
                 child: Padding(

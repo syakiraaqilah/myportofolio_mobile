@@ -4,7 +4,7 @@ import '../theme.dart';
 import '../widgets/left_drawer.dart';
 import '../widgets/project_card.dart';
 
-// Helper untuk ItemCard dan logout
+// Helper for ItemCard and logout.
 void showInfoSnack(BuildContext context, String message) {
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
@@ -54,7 +54,7 @@ class MyHomePage extends StatelessWidget {
     ),
   ];
 
-  // Helper: membangun grid dari sebuah list
+  // Build a grid from a list of items.
   Widget _buildGrid(
     List<ItemHomepage> items, {
     required int columns,
@@ -90,7 +90,7 @@ class MyHomePage extends StatelessWidget {
                   Row(
                     children: [
                       Expanded(
-                        child: InfoCard(title: 'NPM', content: npm),
+                        child: InfoCard(title: 'Student ID', content: npm),
                       ),
                       const SizedBox(width: 12),
                       Expanded(

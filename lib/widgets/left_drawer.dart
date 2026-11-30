@@ -45,7 +45,7 @@ class LeftDrawer extends StatelessWidget {
           ListTile(
             leading: const Icon(Icons.home_outlined),
             title: const Text('Home'),
-            // Navigasi ke halaman utama portofolio
+            // Navigate to the portfolio home page.
             onTap: () async {
               final ok = await ensureLoggedIn(context);
               if (!ok || !context.mounted) return;
@@ -74,7 +74,7 @@ class LeftDrawer extends StatelessWidget {
           ListTile(
             leading: const Icon(Icons.add_circle_outline),
             title: const Text('Add Project'),
-            // Navigasi ke halaman tambah proyek
+            // Navigate to the add project form.
             onTap: () async {
               final ok = await ensureLoggedIn(context);
               if (!ok || !context.mounted) return;
@@ -89,7 +89,7 @@ class LeftDrawer extends StatelessWidget {
           ListTile(
             leading: const Icon(Icons.add_circle_outline),
             title: const Text('Add Experience'),
-            // Navigasi ke halaman tambah experience
+            // Navigate to the add experience form.
             onTap: () async {
               final ok = await ensureLoggedIn(context);
               if (!ok || !context.mounted) return;
