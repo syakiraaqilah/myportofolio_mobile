@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+
 import '../services/api_client.dart';
 
 /// Holds the in-memory authentication token for the current session.

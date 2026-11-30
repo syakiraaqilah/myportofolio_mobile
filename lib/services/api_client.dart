@@ -1,5 +1,7 @@
 import 'dart:convert';
+
 import 'package:http/http.dart' as http;
+
 import '../config.dart';
 import '../models/project.dart';
 import '../models/experience.dart';
@@ -55,7 +57,6 @@ class ApiClient {
 
     final decoded = jsonDecode(response.body) as Map<String, dynamic>;
     return Project.fromJson(decoded);
-
   }
 
   Future<List<Experience>> getExperiences() async {
@@ -88,7 +89,6 @@ class ApiClient {
 
     final decoded = jsonDecode(response.body) as Map<String, dynamic>;
     return Experience.fromJson(decoded);
-
   }
 
   Future<String> obtainToken(String username, String password) async {
@@ -104,16 +104,12 @@ class ApiClient {
 
     final decoded = jsonDecode(response.body) as Map<String, dynamic>;
     return decoded['token'] as String;
-
   }
 
   Future<void> logout({required String token}) async {
     final response = await _client.post(
       _uri('/api/v1/auth/logout/'),
-      headers: {
-        'Accept': 'application/json',
-        'Authorization': 'Token $token',
-      },
+      headers: {'Accept': 'application/json', 'Authorization': 'Token $token'},
     );
     _ensureSuccess(response);
   }

@@ -1,6 +1,33 @@
+[![Flutter CI](https://github.com/syakiraaqilah/myportofolio_mobile/actions/workflows/main.yaml/badge.svg?branch=main)](https://github.com/syakiraaqilah/myportofolio_mobile/actions/workflows/main.yaml)
+
 # myportofolio_mobile
 
 Portofolio versi mobile
+
+## Instruksi Setup
+
+1. Pastikan [Git](https://git-scm.com/) dan [Flutter SDK](https://docs.flutter.dev/get-started/install) terpasang, lalu siapkan perangkat target atau emulator.
+2. Clone repository ini dan masuk ke folder proyek:
+   ```bash
+   git clone https://github.com/syakiraaqilah/myportofolio_mobile.git
+   cd myportofolio_mobile
+   ```
+3. Ambil _dependencies_:
+   ```bash
+   flutter pub get
+   ```
+4. Generate kode model JSON:
+   ```bash
+   dart run build_runner build --delete-conflicting-outputs
+   ```
+5. Jalankan aplikasi dengan backend Django yang sudah di-deploy:
+   ```bash
+   flutter run --dart-define=API_BASE_URL=https://syakira-aqilah-myportofolio.pws.cs.ui.ac.id
+   ```
+   API digunakan pada `https://syakira-aqilah-myportofolio.pws.cs.ui.ac.id/api/v1/`.
+
+Repository backend: [syakiraaqilah/myportofolio](https://github.com/syakiraaqilah/myportofolio). Untuk pengembangan lokal di Android Emulator, jalankan backend pada `http://localhost:8000` dan gunakan URL bawaan `http://10.0.2.2:8000` (tanpa `--dart-define`).
+
 
 ## Tugas 7
 1. Jelaskan apa yang dimaksud dengan widget tree pada Flutter dan bagaimana hubungan induk-anak (parent-child) bekerja antar-widget!
@@ -111,14 +138,40 @@ Selanjutnya, berikut adalah spesifikasi bantuan dari AI yang saya gunakan:
 
 ## Tugas 9
 
-1. Mengapa kita menggunakan @JsonSerializable(fieldRename: FieldRename.snake) dan @JsonKey(includeToJson: false) alih-alih mengirim objek Map<String, dynamic> mentah langsung dari widget? 
+1. Mengapa kita menggunakan @JsonSerializable(fieldRename: FieldRename.snake) dan @JsonKey(includeToJson: false) alih-alih mengirim objek Map<String, dynamic> mentah langsung dari widget?
+
+> `@JsonSerializable` membuat proses konversi JSON ke model dan sebaliknya lebih terstruktur, sehingga _widget_ tidak perlu merakit `Map<String, dynamic>` secara manual. `fieldRename: FieldRename.snake` otomatis menyesuaikan nama _field_ Dart seperti `projectImageUrl` menjadi `project_image_url` sesuai format API Django. Sementara itu, `@JsonKey(includeToJson: false)` memastikan `id` yang diberikan server tidak ikut dikirim kembali saat membuat atau mengubah data. Dengan cara ini, kesalahan penamaan _field_ dan pengiriman data yang tidak perlu bisa dikurangi.
 
 2. Jelaskan satu bug yang dicegah atau dapat dicegah oleh pendekatan ini pada model bagianmu.
 Mengapa Future yang diteruskan ke FutureBuilder harus diinisialisasi di dalam initState() alih-alih langsung di dalam build(), dan mengapa ApiClient sebaiknya melempar ApiException daripada mengembalikan null pada respons HTTP non-2xx?
 
+> Contoh bug yang bisa dicegah pada model `Project` adalah `projectImageUrl` terbaca kosong atau tidak cocok dengan key `project_image_url` dari API. `fieldRename` menangani perubahan format nama tersebut secara konsisten, sedangkan nilai _default_ `''` mencegah _field_ gambar yang tidak tersedia menjadi `null`.
+
+> Pada `ProjectListScreen` dan `ExperienceListScreen`, `Future` disimpan di `initState()` supaya request API hanya dimulai saat halaman dibuat. Kalau pemanggilan API diletakkan langsung di `build()`, setiap _rebuild_ dapat memulai request baru dan memuat data berulang kali. `ApiClient` melempar `ApiException` saat status HTTP bukan 2xx supaya kegagalan bisa ditangani dengan jelas lewat `snapshot.hasError` dan pesan error. Jika hanya mengembalikan `null`, penyebab kegagalan lebih sulit dibedakan dari data kosong dan berisiko menimbulkan _error_ saat hasil dipakai.
+
 3. Bandingkan SessionAuthentication milik Django (dari Tutorial 04/07) dengan TokenAuthentication milik DRF (dari Tutorial 10). Mengapa myportfolio_mobile menggunakan TokenAuthentication sementara SessionAuthentication tetap diaktifkan pada backend Django?
+
+> `SessionAuthentication` menggunakan session dan cookie yang umumnya sudah dimiliki _browser_ setelah login. Untuk request yang mengubah data, autentikasi ini juga berkaitan dengan perlindungan CSRF. `TokenAuthentication` menggunakan token pada header `Authorization`, sehingga lebih sesuai untuk aplikasi mobile yang mengirim request API tanpa mengandalkan session browser. Aplikasi ini meminta token lewat endpoint `/api/v1/auth/token/`, lalu mengirimkannya sebagai `Authorization: Token ...`. Backend mengaktifkan kedua metode tersebut secara default. Namun, beberapa view API secara eksplisit hanya menetapkan `SessionAuthentication`, sehingga `POST` dari aplikasi mobile belum akan menerima token sampai konfigurasi autentikasi pada view tersebut diperbarui.
 
 4. Jelaskan peran job build (very_good_workflows) dan build_apk dalam pipeline .github/workflows/main.yaml milikmu (termasuk pemeriksaan apa saja yang dijalankan very_good_workflows di balik layar). Mengapa berkas *.g.dart dimasukkan ke .gitignore meskipun CI membutuhkannya untuk menganalisis dan membangun aplikasi?
 
+> Pipeline pada `.github/workflows/main.yaml` memiliki dua job. Job `build` memanggil workflow `flutter_package.yml` dari `very_good_workflows`. Sebelum pemeriksaan, _pipeline_ menjalankan `build_runner` untuk membuat kode JSON, lalu melakukan pemeriksaan format dengan `dart format`, analisis statis dengan `flutter analyze`, dan menjalankan test. Jika job ini berhasil, job `build_apk` membangun APK release dengan URL API yang sudah ditentukan, lalu mengunggahnya sebagai artefak `app-release-apk`.
+
+> Berkas `*.g.dart` dimasukkan ke `.gitignore` karena merupakan hasil generate `json_serializable`, jadi tidak perlu dikelola sebagai kode sumber. Berkas tersebut tetap tersedia untuk analisis dan build CI karena pipeline membuatnya kembali lewat `build_runner` sebelum digunakan. `analysis_options.yaml` juga mengecualikan berkas generated agar analisis berfokus pada kode yang ditulis langsung.
+
 
 ### AI Disclosure
+
+AI yang saya gunakan adalah Claude Sonnet 5. Berikut alur prompting yang saya terapkan:
+
+1. Menganalisis struktur kode yang sudah dibuat secara mandiri
+2. Bertanya mengenai kebenaran logika dan struktur kode
+3. Menganalisis jawaban dan rangkaian kode yang dicontohkan untuk kemudian diimplementasi dan dimodifikasi secara mandiri
+
+Selanjutnya, berikut adalah spesifikasi bantuan dari AI yang saya gunakan:
+
+1. Analisis dan _refactor_ kode yang sudah dibuat menjadi sesuai dengan desain yang diinginkan
+2. Analisis fungsi, struktur, dan penerapan elemen-elemen flutter
+3. Membantu menganalisis pertanyaan dan logika kebenaran jawaban yang diajukan di README.
+
+`Log AI: https://claude.ai/share/6e3fe33b-6a6f-468b-9e18-566c143057be`

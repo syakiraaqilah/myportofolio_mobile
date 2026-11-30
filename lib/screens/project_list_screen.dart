@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../models/project.dart';
 import '../screens/project_detail_screen.dart';
 import '../services/api_client.dart';
 import '../widgets/left_drawer.dart';
+
 import 'package:provider/provider.dart';
 
 class ProjectListScreen extends StatefulWidget {

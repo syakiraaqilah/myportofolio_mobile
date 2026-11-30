@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../models/experience.dart';
 import '../services/api_client.dart';
 import '../services/auth_state.dart';
 import '../widgets/auth_guard.dart';
+
 import 'package:provider/provider.dart';
+
 import '../widgets/left_drawer.dart';
 import '../theme.dart';
 
@@ -41,13 +44,18 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
       return required ? 'URL tidak boleh kosong!' : null;
     }
     final uri = Uri.tryParse(text);
-    final valid = uri != null &&
+    final valid =
+        uri != null &&
         (uri.scheme == 'http' || uri.scheme == 'https') &&
         uri.host.isNotEmpty;
     return valid ? null : 'Masukkan URL yang valid (http:// atau https://)';
   }
 
-  InputDecoration _decoration(String label, {String? hint, Widget? suffixIcon}) {
+  InputDecoration _decoration(
+    String label, {
+    String? hint,
+    Widget? suffixIcon,
+  }) {
     return InputDecoration(
       labelText: label,
       hintText: hint ?? label,
@@ -116,9 +124,10 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
     );
 
     try {
-      await context
-          .read<ApiClient>()
-          .createExperience(newExperience, token: token);
+      await context.read<ApiClient>().createExperience(
+        newExperience,
+        token: token,
+      );
       if (!mounted) return;
 
       await showDialog<void>(
@@ -162,7 +171,8 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-              content: Text('Gagal menyimpan pengalaman (${e.statusCode})')),
+            content: Text('Gagal menyimpan pengalaman (${e.statusCode})'),
+          ),
         );
       }
     } catch (_) {
@@ -212,8 +222,7 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
                   maxLines: 5,
                   decoration: _decoration('Description'),
                   onChanged: (value) => _description = value,
-                  validator: (value) =>
-                      _validateRequired(value, 'Description'),
+                  validator: (value) => _validateRequired(value, 'Description'),
                 ),
               ),
 
@@ -224,7 +233,12 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
                   decoration: _decoration('Category'),
                   initialValue: _category,
                   items: _categories.entries
-                      .map((c) => DropdownMenuItem(value: c.key, child: Text(c.value)))
+                      .map(
+                        (c) => DropdownMenuItem(
+                          value: c.key,
+                          child: Text(c.value),
+                        ),
+                      )
                       .toList(),
                   onChanged: (String? newValue) {
                     setState(() => _category = newValue!);
@@ -239,8 +253,9 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
                 padding: const EdgeInsets.all(8.0),
                 child: TextFormField(
                   key: ValueKey('started-$_startedAt'),
-                  initialValue:
-                      _startedAt == null ? '' : _formatDate(_startedAt!),
+                  initialValue: _startedAt == null
+                      ? ''
+                      : _formatDate(_startedAt!),
                   readOnly: true,
                   onTap: () => _pickDate(isStart: true),
                   decoration: _decoration(
@@ -266,8 +281,11 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
                     if (_startedAt == null) {
                       ScaffoldMessenger.of(context)
                         ..hideCurrentSnackBar()
-                        ..showSnackBar(const SnackBar(
-                            content: Text('Pick the start date first!')));
+                        ..showSnackBar(
+                          const SnackBar(
+                            content: Text('Pick the start date first!'),
+                          ),
+                        );
                       return;
                     }
                     _pickDate(isStart: false);
@@ -321,8 +339,7 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
                   padding: const EdgeInsets.all(20.0),
                   child: ElevatedButton(
                     style: ButtonStyle(
-                      backgroundColor:
-                          WidgetStateProperty.all(AppColors.muted),
+                      backgroundColor: WidgetStateProperty.all(AppColors.muted),
                     ),
                     onPressed: _isSubmitting ? null : _submit,
                     child: _isSubmitting

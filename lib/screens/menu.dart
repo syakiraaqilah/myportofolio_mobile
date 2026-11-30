@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../theme.dart';
 import '../widgets/left_drawer.dart';
 import '../widgets/project_card.dart';
@@ -18,31 +19,54 @@ class MyHomePage extends StatelessWidget {
   final String kelas = "PBP B";
 
   final List<ItemHomepage> viewItems = const [
-    ItemHomepage(name: "View Projects", icon: Icons.folder_rounded,
-        bgColor: AppColors.mint, iconColor: AppColors.mintIcon),
-    ItemHomepage(name: "View Experience", icon: Icons.school_rounded,
-        bgColor: AppColors.peach, iconColor: AppColors.peachIcon),
-    ItemHomepage(name: "View Skills", icon: Icons.build,
-        bgColor: AppColors.lilac, iconColor: AppColors.lilacIcon),
+    ItemHomepage(
+      name: "View Projects",
+      icon: Icons.folder_rounded,
+      bgColor: AppColors.mint,
+      iconColor: AppColors.mintIcon,
+    ),
+    ItemHomepage(
+      name: "View Experience",
+      icon: Icons.school_rounded,
+      bgColor: AppColors.peach,
+      iconColor: AppColors.peachIcon,
+    ),
+    ItemHomepage(
+      name: "View Skills",
+      icon: Icons.build,
+      bgColor: AppColors.lilac,
+      iconColor: AppColors.lilacIcon,
+    ),
   ];
 
   final List<ItemHomepage> addItems = const [
-    ItemHomepage(name: "Add Project", icon: Icons.add_circle_rounded,
-        bgColor: AppColors.coral, iconColor: AppColors.coralIcon),
-    ItemHomepage(name: "Add Experience", icon: Icons.add_circle_rounded,
-        bgColor: AppColors.sky, iconColor: AppColors.skyIcon),
+    ItemHomepage(
+      name: "Add Project",
+      icon: Icons.add_circle_rounded,
+      bgColor: AppColors.coral,
+      iconColor: AppColors.coralIcon,
+    ),
+    ItemHomepage(
+      name: "Add Experience",
+      icon: Icons.add_circle_rounded,
+      bgColor: AppColors.sky,
+      iconColor: AppColors.skyIcon,
+    ),
   ];
 
   // Helper: membangun grid dari sebuah list
-  Widget _buildGrid(List<ItemHomepage> items,
-      {required int columns, required double ratio}) {
+  Widget _buildGrid(
+    List<ItemHomepage> items, {
+    required int columns,
+    required double ratio,
+  }) {
     return GridView.count(
       crossAxisCount: columns,
       childAspectRatio: ratio,
       crossAxisSpacing: 10,
       mainAxisSpacing: 10,
-      shrinkWrap: true,                              
-      physics: const NeverScrollableScrollPhysics(), 
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
       children: items.map((item) => ItemCard(item)).toList(),
     );
   }
@@ -55,7 +79,7 @@ class MyHomePage extends StatelessWidget {
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 480), 
+            constraints: const BoxConstraints(maxWidth: 480),
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(20),
               child: Column(
@@ -65,9 +89,13 @@ class MyHomePage extends StatelessWidget {
                   const SizedBox(height: 14),
                   Row(
                     children: [
-                      Expanded(child: InfoCard(title: 'NPM', content: npm)),
+                      Expanded(
+                        child: InfoCard(title: 'NPM', content: npm),
+                      ),
                       const SizedBox(width: 12),
-                      Expanded(child: InfoCard(title: 'Class', content: kelas)),
+                      Expanded(
+                        child: InfoCard(title: 'Class', content: kelas),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 22),
@@ -109,13 +137,23 @@ class ProfileHeader extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Hi, I am',
-                    style: TextStyle(fontSize: 15,
-                        letterSpacing: 1, color: AppColors.muted)),
+                const Text(
+                  'Hi, I am',
+                  style: TextStyle(
+                    fontSize: 15,
+                    letterSpacing: 1,
+                    color: AppColors.muted,
+                  ),
+                ),
                 const SizedBox(height: 10),
-                Text(nama,
-                    style: TextStyle(
-                        fontSize: 44, fontWeight: FontWeight.w700, height: 1.05)),
+                Text(
+                  nama,
+                  style: TextStyle(
+                    fontSize: 44,
+                    fontWeight: FontWeight.w700,
+                    height: 1.05,
+                  ),
+                ),
                 const SizedBox(height: 5),
               ],
             ),
@@ -143,12 +181,20 @@ class InfoCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title.toUpperCase(),
-              style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600,
-                  letterSpacing: 0.8, color: AppColors.muted)),
+          Text(
+            title.toUpperCase(),
+            style: const TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+              letterSpacing: 0.8,
+              color: AppColors.muted,
+            ),
+          ),
           const SizedBox(height: 5),
-          Text(content,
-              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+          Text(
+            content,
+            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+          ),
         ],
       ),
     );
@@ -175,9 +221,15 @@ class SectionLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(text.toUpperCase(),
-        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700,
-            letterSpacing: 1.6, color: AppColors.sectionLabel));
+    return Text(
+      text.toUpperCase(),
+      style: const TextStyle(
+        fontSize: 12,
+        fontWeight: FontWeight.w700,
+        letterSpacing: 1.6,
+        color: AppColors.sectionLabel,
+      ),
+    );
   }
 }
 
@@ -192,10 +244,13 @@ class LogoutButton extends StatelessWidget {
         style: FilledButton.styleFrom(
           backgroundColor: AppColors.sage,
           foregroundColor: Colors.white,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(22),
+          ),
           textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
         ),
-        onPressed: () => showInfoSnack(context, "You have pressed a logout button!"),
+        onPressed: () =>
+            showInfoSnack(context, "You have pressed a logout button!"),
         icon: const Icon(Icons.logout_rounded, size: 20),
         label: const Text('Logout'),
       ),

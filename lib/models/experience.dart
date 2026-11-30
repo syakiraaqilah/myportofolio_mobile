@@ -12,6 +12,12 @@ class Experience {
     required this.startedAt,
     this.endedAt,
     this.thumbnail = '',
+    this.startedAtDisplay = '',
+    this.endedAtDisplay = '',
+    this.isOngoing = false,
+    this.starCount = 0,
+    this.isStarred = false,
+    this.starredByNames = '',
   });
 
   static const Map<String, String> categoryLabels = {
@@ -43,10 +49,22 @@ class Experience {
   final String title;
   final String description;
   final String category;
-  final String startedAt; 
-  final String? endedAt; 
+  final String startedAt;
+  final String? endedAt;
   @JsonKey(defaultValue: '')
-  final String thumbnail; 
+  final String thumbnail;
+  @JsonKey(includeToJson: false, defaultValue: '')
+  final String startedAtDisplay;
+  @JsonKey(includeToJson: false, defaultValue: '')
+  final String endedAtDisplay;
+  @JsonKey(includeToJson: false, defaultValue: false)
+  final bool isOngoing;
+  @JsonKey(includeToJson: false, defaultValue: 0)
+  final int starCount;
+  @JsonKey(includeToJson: false, defaultValue: false)
+  final bool isStarred;
+  @JsonKey(includeToJson: false, defaultValue: '')
+  final String starredByNames;
 
   Map<String, dynamic> toJson() => _$ExperienceToJson(this);
 }

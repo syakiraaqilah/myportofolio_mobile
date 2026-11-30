@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../models/experience.dart';
 
 class ExperienceDetailScreen extends StatelessWidget {
@@ -52,11 +53,37 @@ class ExperienceDetailScreen extends StatelessWidget {
             const SizedBox(height: 16),
             Text('Started At', style: Theme.of(context).textTheme.titleSmall),
             const SizedBox(height: 4),
-            SelectableText(experience.startedDate),
+            SelectableText(experience.startedAt),
+            if (experience.startedAtDisplay.isNotEmpty)
+              Text('Tampilan: ${experience.startedAtDisplay}'),
             const SizedBox(height: 16),
             Text('Ended At', style: Theme.of(context).textTheme.titleSmall),
             const SizedBox(height: 4),
-            SelectableText(experience.endedDate),
+            SelectableText(experience.endedAt ?? 'null (masih berlangsung)'),
+            if (experience.endedAtDisplay.isNotEmpty)
+              Text('Tampilan: ${experience.endedAtDisplay}'),
+            const SizedBox(height: 16),
+            Text(
+              'URL Thumbnail',
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+            SelectableText(
+              experience.thumbnail.isEmpty
+                  ? 'Tidak tersedia'
+                  : experience.thumbnail,
+            ),
+            const SizedBox(height: 16),
+            Text('ID', style: Theme.of(context).textTheme.titleSmall),
+            SelectableText(experience.id ?? 'Tidak tersedia'),
+            const SizedBox(height: 16),
+            Text('Status: ${experience.isOngoing ? "Berlangsung" : "Selesai"}'),
+            Text('Jumlah bintang: ${experience.starCount}'),
+            Text(
+              'Saya memberi bintang: ${experience.isStarred ? "Ya" : "Tidak"}',
+            ),
+            Text(
+              'Diberi bintang oleh: ${experience.starredByNames.isEmpty ? "Belum ada" : experience.starredByNames}',
+            ),
           ],
         ),
       ),

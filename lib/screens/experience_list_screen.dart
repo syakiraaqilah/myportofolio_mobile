@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../models/experience.dart';
 import '../screens/experience_detail_screen.dart';
 import '../services/api_client.dart';
 import '../widgets/left_drawer.dart';
+
 import 'package:provider/provider.dart';
 
 class ExperienceListScreen extends StatefulWidget {
@@ -109,7 +111,8 @@ class _ExperienceListScreenState extends State<ExperienceListScreen> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => ExperienceDetailScreen(experience: experience),
+                          builder: (_) =>
+                              ExperienceDetailScreen(experience: experience),
                         ),
                       );
                     },

@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../models/project.dart';
 import '../services/api_client.dart';
 import '../services/auth_state.dart';
-import '../widgets/auth_guard.dart'; 
+import '../widgets/auth_guard.dart';
+
 import 'package:provider/provider.dart';
+
 import '../widgets/left_drawer.dart';
 import '../theme.dart';
 
@@ -37,7 +40,8 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
       return required ? 'URL tidak boleh kosong!' : null;
     }
     final uri = Uri.tryParse(text);
-    final valid = uri != null &&
+    final valid =
+        uri != null &&
         (uri.scheme == 'http' || uri.scheme == 'https') &&
         uri.host.isNotEmpty;
     return valid ? null : 'Masukkan URL yang valid (http:// atau https://)';
@@ -109,9 +113,7 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
         await auth.logout();
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Sesi habis. Silakan login kembali.'),
-          ),
+          const SnackBar(content: Text('Sesi habis. Silakan login kembali.')),
         );
         await ensureLoggedIn(context);
       } else {
@@ -166,8 +168,7 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
                   maxLines: 5,
                   decoration: _decoration('Description'),
                   onChanged: (value) => _description = value,
-                  validator: (value) =>
-                      _validateRequired(value, 'Description'),
+                  validator: (value) => _validateRequired(value, 'Description'),
                 ),
               ),
 
@@ -180,8 +181,7 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
                     hint: 'Contoh: Flutter, Django, Figma',
                   ),
                   onChanged: (value) => _techStack = value,
-                  validator: (value) =>
-                      _validateRequired(value, 'Tech Stack'),
+                  validator: (value) => _validateRequired(value, 'Tech Stack'),
                 ),
               ),
 
@@ -220,8 +220,7 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
                   padding: const EdgeInsets.all(20.0),
                   child: ElevatedButton(
                     style: ButtonStyle(
-                      backgroundColor:
-                          WidgetStateProperty.all(AppColors.muted),
+                      backgroundColor: WidgetStateProperty.all(AppColors.muted),
                     ),
                     onPressed: _isSubmitting ? null : _submit,
                     child: _isSubmitting

@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../services/api_client.dart';
 import '../services/auth_state.dart';
+
 import 'package:provider/provider.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -30,14 +32,13 @@ class _LoginScreenState extends State<LoginScreen> {
       Navigator.pop(context, true);
     } on ApiException catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Login failed (${e.statusCode})')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Login failed (${e.statusCode})')));
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Cannot reach server.')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Cannot reach server.')));
     } finally {
       if (mounted) {
         setState(() {
